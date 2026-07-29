@@ -1,0 +1,8 @@
+.env
+*.session
+storage_state.json
+data/
+logs/
+__pycache__/
+.pytest_cache/
+*.pyc

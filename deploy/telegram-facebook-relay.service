@@ -1,0 +1,16 @@
+[Unit]
+Description=Telegram to Facebook Relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/telegram-facebook-relay
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/telegram-facebook-relay/.venv/bin/python main.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

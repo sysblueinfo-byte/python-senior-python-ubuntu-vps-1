@@ -29,9 +29,9 @@ async def run() -> None:
     store = CheckpointStore(settings.state_file)
     publisher = FacebookPublisher(settings, logger.getChild("facebook"))
     relay = TelegramRelay(settings, publisher, store, logger.getChild("telegram"))
-    await publisher.start()
-    await relay.start()
     try:
+        await publisher.start()
+        await relay.start()
         await relay.run_forever()
     finally:
         await relay.close()

@@ -9,11 +9,15 @@ T = TypeVar("T")
 
 
 async def retry_async(operation: Callable[[], Awaitable[T]], *, attempts: int, base_seconds: float,
-                      logger: logging.Logger, description: str) -> T:
+                      logger: logging.Logger, description: str,
+                      give_up_exceptions: tuple[type[Exception], ...] = ()) -> T:
     for attempt in range(1, attempts + 1):
         try:
             return await operation()
-        except Exception:
+        except Exception as exc:
+            if isinstance(exc, give_up_exceptions):
+                logger.error("%s failed permanently: %s", description, exc)
+                raise
             if attempt == attempts:
                 logger.exception("%s failed after %d attempts", description, attempts)
                 raise

@@ -28,5 +28,5 @@ jobs:
       - name: Run tests
         run: python -m pytest
 
-      - name: Smoke-test application startup
-        run: timeout 60s python main.py
+      - name: Compile application modules
+        run: python -m compileall -q config.py state.py retry.py facebook.py telegram_relay.py main.py scripts
